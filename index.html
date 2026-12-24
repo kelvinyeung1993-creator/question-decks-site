@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ebebeb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)">
+<title>Question decks</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<p id="notice" role="alert" hidden></p>
+
+<section id="home">
+  <h1>Question decks</h1>
+  <ul id="list"></ul>
+  <div class="row tools">
+    <button id="import">Import decks</button>
+    <button id="paste">Paste questions</button>
+    <button id="backup" hidden>Save a backup</button>
+  </div>
+  <input type="file" id="file" accept=".json,application/json" multiple hidden>
+  <p id="status" role="status">Decks and progress are saved in this browser only.</p>
+</section>
+
+<section id="add" hidden>
+  <h1>Paste questions</h1>
+  <p>Copy the whole page or file with your questions and paste it below. Menus and footers are ignored.</p>
+  <label for="src">Page text</label>
+  <textarea id="src" placeholder="1. Question text…  A) …  B) …  Correct Answer: C  Explanation: …"></textarea>
+  <p id="found" role="status"></p>
+  <label for="name">Deck name</label>
+  <input id="name" maxlength="80" autocomplete="off">
+  <div class="row"><button class="go" id="build">Save deck and start</button><button id="cancel">Cancel</button></div>
+</section>
+
+<section id="quiz" hidden>
+  <header>
+    <div><b id="title"></b><span id="stat"></span></div>
+    <div class="row"><button id="restart">Restart</button><button id="all">All decks</button></div>
+  </header>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="pack" id="card"><div class="sheet">
+    <div id="num"></div>
+    <details id="case" open><summary>Case facts</summary><div id="facts"></div></details>
+    <div id="stem"></div>
+    <div id="choices"></div>
+    <div id="feedback" hidden>
+      <h2 id="verdict" tabindex="-1"></h2>
+      <div id="why"></div>
+      <button class="go" id="next"></button>
+    </div>
+  </div></div>
+  <div class="pack" id="done" hidden><div class="sheet">
+    <h1 id="score" tabindex="-1"></h1>
+    <p id="summary"></p>
+    <button class="go" id="again"></button>
+  </div></div>
+</section>
+</main>
+
+<dialog id="ask" aria-labelledby="askTitle">
+  <form method="dialog">
+    <h2 id="askTitle"></h2>
+    <p id="askText"></p>
+    <input id="askInput" maxlength="80" autocomplete="off" aria-label="Deck name" hidden>
+    <div class="row"><button class="go" id="askYes" value="yes"></button><button value="no" id="askNo"></button></div>
+  </form>
+</dialog>
+<noscript>This site needs JavaScript.</noscript>
+</body>
+</html>
